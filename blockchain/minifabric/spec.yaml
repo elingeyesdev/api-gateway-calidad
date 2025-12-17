@@ -1,0 +1,63 @@
+fabric:
+
+  # ===========================================
+  #  CAs – Certificate Authorities
+  # ===========================================
+  cas:
+    - "ca1.org0.example.com"
+    - "ca1.org1.example.com"
+
+  # ===========================================
+  #  PEERS – Nodos que almacenan el ledger
+  # ===========================================
+  peers:
+    - "peer1.org0.example.com"
+    - "peer2.org0.example.com"
+    - "peer1.org1.example.com"
+    - "peer2.org1.example.com"
+
+  # ===========================================
+  #  ORDERERS – Nodos para ordenar la blockchain
+  # ===========================================
+  orderers:
+    - "orderer1.example.com"
+    - "orderer2.example.com"
+    - "orderer3.example.com"
+
+  # ===========================================
+  #  ORGANIZACIONES
+  # ===========================================
+  # Minifabric SIEMPRE crea automáticamente:
+  #   - Admin
+  #   - User1
+  # No puedes crear más usuarios desde aquí
+  orgs:
+    - name: org0.example.com
+      users:
+        - Admin
+        - User1
+
+    - name: org1.example.com
+      users:
+        - Admin
+        - User1
+
+  # ===========================================
+  #  CANALES – Ledger compartido entre orgs
+  # ===========================================
+  channels:
+    - name: mychannel
+      orgs:
+        - org0.example.com
+        - org1.example.com
+
+  # ===========================================
+  #  SETTINGS – Configuraciones generales
+  # ===========================================
+  settings:
+    ca:
+      FABRIC_LOGGING_SPEC: INFO
+    peer:
+      FABRIC_LOGGING_SPEC: INFO
+    orderer:
+      FABRIC_LOGGING_SPEC: INFO

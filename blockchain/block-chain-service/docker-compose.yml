@@ -1,0 +1,14 @@
+services:
+  fabric-api:
+    build: .
+    networks:
+      - 194baeeff6_net
+    ports:
+      - "4000:4000"
+    volumes:
+      - ./wallet:/app/wallet
+    environment:
+      - DISCOVERY_AS_LOCALHOST=false
+networks:
+  194baeeff6_net:
+    external: true
